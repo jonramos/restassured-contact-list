@@ -80,4 +80,80 @@ class UsersTest {
 
         assertEquals(400, response.statusCode(), "Creating a user with an existing email should return HTTP 400");
     }
+
+    @Test
+    @DisplayName("create a new user without the first name")
+    void createUserWithoutName() {
+        String payload = """
+                {
+                    "lastName": "%s",
+                    "email": "%s",
+                    "password": "myPassword"
+                }
+                """.formatted(randomLastName, randomEmail);
+
+        Response response = requestSpec
+                .body(payload)
+                .when()
+                .post("/users");
+
+        assertEquals(400, response.statusCode(), "Creating a user without a first name should return HTTP 400");
+    }
+
+    @Test
+    @DisplayName("create a new user without the lastname name")
+    void createUserWithoutLastName() {
+        String payload = """
+                {
+                    "firstName": "%s",
+                    "email": "%s",
+                    "password": "myPassword"
+                }
+                """.formatted(randomName, randomEmail);
+
+        Response response = requestSpec
+                .body(payload)
+                .when()
+                .post("/users");
+
+        assertEquals(400, response.statusCode(), "Creating a user without a last name should return HTTP 400");
+    }
+
+    @Test
+    @DisplayName("create a new user without the password")
+    void createUserWithoutPassword() {
+        String payload = """
+                {
+                    "firstName": "%s",
+                    "lastName": "%s",
+                    "email": "%s"
+                }
+                """.formatted(randomName, randomLastName, randomEmail);
+
+        Response response = requestSpec
+                .body(payload)
+                .when()
+                .post("/users");
+
+        assertEquals(400, response.statusCode(), "Creating a user without a password should return HTTP 400");
+    }
+
+    @Test
+    @DisplayName("create a new user without the email")
+    void createUserWithoutEmail() {
+        String payload = """
+                {
+                    "firstName": "%s",
+                    "lastName": "%s",
+                    "password": "myPassword"
+                }
+                """.formatted(randomName, randomLastName);
+
+        Response response = requestSpec
+                .body(payload)
+                .when()
+                .post("/users");
+
+        assertEquals(400, response.statusCode(), "Creating a user without an email should return HTTP 400");
+    }
 }
