@@ -10,7 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 class UsersTest {
     Faker faker = new Faker();
@@ -25,7 +25,7 @@ class UsersTest {
         requestSpec = RestAssured.given().contentType(ContentType.JSON);
         randomName = faker.name().firstName();
         randomLastName = faker.name().lastName();
-        randomEmail = "test" + randomName + "@" + randomLastName + ".com";
+        randomEmail = ("test" + randomName + "@" + randomLastName + ".com").toLowerCase();
 
     }
     @Test
@@ -50,6 +50,8 @@ class UsersTest {
         assertEquals(201, response.statusCode(), "User creation should return HTTP 201");
         assertEquals(randomName, response.jsonPath().getString("user.firstName"), "Unexpected firstName in the response");
         assertEquals(randomLastName, response.jsonPath().getString("user.lastName"), "Unexpected lastName in the response");
+        assertEquals(randomEmail, response.jsonPath().getString("user.email"), "Unexpected email in the response");
+        assertFalse(response.jsonPath().getString("token").isBlank(),"Token was not returned in the response");
     }
 
     @Test
